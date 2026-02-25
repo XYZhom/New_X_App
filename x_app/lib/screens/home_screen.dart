@@ -36,8 +36,6 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.exit_to_app),
             onPressed: () {
               auth.logout();
-              Navigator.pushReplacementNamed(context, '/login'); // но мы не используем named routes, можно просто пересоздать
-              // В данном случае проще перезагрузить приложение, но для простоты:
               Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => LoginScreen()),
                 (route) => false,

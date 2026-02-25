@@ -24,7 +24,7 @@ class ComplaintsScreen extends StatelessWidget {
               );
             },
             icon: Icon(Icons.add),
-            label: Text('Подать заявление / жалобу'),
+            label: Text('Подать жалобу'),
             style: ElevatedButton.styleFrom(
               minimumSize: Size(double.infinity, 50),
             ),
