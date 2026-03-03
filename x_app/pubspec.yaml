@@ -26,3 +26,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/logo.png
+    - assets/images/banks/sber.png
+    - assets/images/banks/vtb.png
+    - assets/images/banks/alfa.png
+    - assets/images/banks/tinkoff.png

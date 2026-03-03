@@ -1,17 +1,17 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import '../models/user.dart';
 import '../models/account.dart';
 import '../models/payment.dart';
 import '../models/complaint.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import '../models/saved_card.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper _instance = DatabaseHelper._internal();
   factory DatabaseHelper() => _instance;
   DatabaseHelper._internal() {
-    // Дополнительная инициализация на случай, если main не вызвал
     if (databaseFactory == null) {
       sqfliteFfiInit();
       databaseFactory = databaseFactoryFfi;
@@ -32,8 +32,9 @@ class DatabaseHelper {
     print('Путь к базе данных: $path');
     return await openDatabase(
       path,
-      version: 1,
+      version: 2, // Увеличено с 1 до 2
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
     );
   }
 
@@ -79,6 +80,33 @@ class DatabaseHelper {
         FOREIGN KEY (user_id) REFERENCES users (id)
       )
     ''');
+    await db.execute('''
+      CREATE TABLE saved_cards(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        bank_name TEXT,
+        card_number TEXT,
+        expiry TEXT,
+        cvv TEXT,
+        FOREIGN KEY (user_id) REFERENCES users (id)
+      )
+    ''');
+  }
+
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute('''
+        CREATE TABLE IF NOT EXISTS saved_cards(
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id INTEGER,
+          bank_name TEXT,
+          card_number TEXT,
+          expiry TEXT,
+          cvv TEXT,
+          FOREIGN KEY (user_id) REFERENCES users (id)
+        )
+      ''');
+    }
   }
 
   // User methods
@@ -134,4 +162,30 @@ class DatabaseHelper {
     final maps = await db.query('complaints', where: 'user_id = ?', whereArgs: [userId]);
     return List.generate(maps.length, (i) => Complaint.fromMap(maps[i]));
   }
+
+  Future<int> insertSavedCard(SavedCard card) async {
+  final db = await database;
+  return await db.insert('saved_cards', card.toMap());
+}
+
+Future<SavedCard?> getSavedCard(int userId, String bankName) async {
+  final db = await database;
+  final maps = await db.query(
+    'saved_cards',
+    where: 'user_id = ? AND bank_name = ?',
+    whereArgs: [userId, bankName],
+  );
+  if (maps.isEmpty) return null;
+  return SavedCard.fromMap(maps.first);
+}
+
+Future<void> updateSavedCard(SavedCard card) async {
+  final db = await database;
+  await db.update(
+    'saved_cards',
+    card.toMap(),
+    where: 'id = ?',
+    whereArgs: [card.id],
+  );
+}
 }
