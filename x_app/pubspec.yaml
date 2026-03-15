@@ -21,6 +21,14 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "#FFFFFF" # для Android 8+ адаптивная иконка (цвет фона)
+  adaptive_icon_foreground: "assets/images/app_icon.png" # опционально, если нужна адаптивная иконка
 
 flutter:
   uses-material-design: true

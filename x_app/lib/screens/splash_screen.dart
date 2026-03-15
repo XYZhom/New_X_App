@@ -82,11 +82,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     color: Colors.blue.shade900,
                   ),
                 ),
-                Text(
-                  'Интеллектуальные коммунальные системы',
-                  style: TextStyle(fontSize: 16, color: Colors.grey.shade700),
-                  textAlign: TextAlign.center,
-                ),
               ],
             ),
           ),
