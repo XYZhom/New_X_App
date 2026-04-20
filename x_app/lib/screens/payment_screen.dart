@@ -82,7 +82,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           key: _formKey,
           child: ListView(
             children: [
-             // Иконка БОЛЬШЕ НЕ ВСТАВЛЯЕТСЯ
+             
               const SizedBox(height: 24),
 
               DropdownButtonFormField<Account>(

@@ -69,9 +69,9 @@ class AccountsScreen extends StatelessWidget {
             onPressed: () {
               final newReading = double.tryParse(readingController.text);
               if (newReading != null && newReading > account.lastReading) {
-                // Обновляем данные
+                
                 final data = Provider.of<DataProvider>(context, listen: false);
-                // Находим аккаунт и обновляем
+                
                 final updatedAccount = Account(
                   id: account.id,
                   userId: account.userId,
@@ -81,13 +81,10 @@ class AccountsScreen extends StatelessWidget {
                   consumption: newReading - account.lastReading, // потребление = разница
                   lastReading: newReading,
                 );
-                // В реальном проекте нужно обновить в БД, для простоты просто обновим в провайдере
-                // Но у нас нет метода обновления отдельного аккаунта в провайдере. Упростим:
-                // Заменим в списке
+
                 final index = data.accounts.indexWhere((a) => a.id == account.id);
                 if (index != -1) {
                   data.accounts[index] = updatedAccount;
-                  // Также нужно обновить в БД
                   DatabaseHelper().updateAccount(updatedAccount);
                   data.notifyListeners();
                 }

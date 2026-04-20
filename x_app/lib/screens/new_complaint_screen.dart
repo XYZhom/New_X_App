@@ -12,6 +12,7 @@ class NewComplaintScreen extends StatefulWidget {
 class _NewComplaintScreenState extends State<NewComplaintScreen> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
+  String _selectedType = 'complaint'; // по умолчанию жалоба
 
   void _submit() async {
     if (_titleController.text.isEmpty || _descriptionController.text.isEmpty) {
@@ -28,6 +29,7 @@ class _NewComplaintScreenState extends State<NewComplaintScreen> {
       userId: auth.currentUser!.id!,
       title: _titleController.text,
       description: _descriptionController.text,
+      type: _selectedType,
       status: 'pending',
       date: DateTime.now(),
     );
@@ -35,41 +37,63 @@ class _NewComplaintScreenState extends State<NewComplaintScreen> {
     await data.addComplaint(complaint);
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Жалоба отправлена')),
+      SnackBar(content: Text('Обращение отправлено')),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Новая жалоба')),
+      appBar: AppBar(title: Text('Новое обращение')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
+            // Переключатель типа обращения
+            Row(
+              children: [
+                Expanded(
+                  child: RadioListTile<String>(
+                    title: Text('Жалоба'),
+                    value: 'complaint',
+                    groupValue: _selectedType,
+                    onChanged: (value) => setState(() => _selectedType = value!),
+                  ),
+                ),
+                Expanded(
+                  child: RadioListTile<String>(
+                    title: Text('Заявление'),
+                    value: 'statement',
+                    groupValue: _selectedType,
+                    onChanged: (value) => setState(() => _selectedType = value!),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
             TextField(
               controller: _titleController,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Тема',
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             TextField(
               controller: _descriptionController,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Описание',
                 border: OutlineInputBorder(),
                 alignLabelWithHint: true,
               ),
               maxLines: 5,
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             ElevatedButton(
               onPressed: _submit,
-              child: Text('Отправить'),
+              child: const Text('Отправить'),
               style: ElevatedButton.styleFrom(
-                minimumSize: Size(double.infinity, 50),
+                minimumSize: const Size(double.infinity, 50),
               ),
             ),
           ],

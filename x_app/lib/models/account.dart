@@ -2,10 +2,10 @@ class Account {
   int? id;
   int userId;
   String accountNumber;
-  String type; // 'heating' или 'hot_water'
+  String type; 
   double balance;
-  double consumption; // текущее потребление (например, за месяц)
-  double lastReading; // последние показания счётчика
+  double consumption; 
+  double lastReading; 
 
   Account({
     this.id,

@@ -32,7 +32,7 @@ class DataProvider extends ChangeNotifier {
   Future<void> addPayment(Payment payment) async {
     await _db.insertPayment(payment);
     _payments.add(payment);
-    // Обновим баланс счета (уменьшим)
+    
     final account = _accounts.firstWhere((a) => a.id == payment.accountId);
     account.balance -= payment.amount;
     await _db.updateAccount(account);
@@ -73,7 +73,7 @@ class DataProvider extends ChangeNotifier {
       acc2.id = id2;
       _accounts = [acc1, acc2];
 
-      // Несколько тестовых платежей
+      
       final now = DateTime.now();
       await _db.insertPayment(Payment(
         accountId: id1,
@@ -92,6 +92,7 @@ class DataProvider extends ChangeNotifier {
         userId: userId,
         title: 'Нет горячей воды',
         description: 'С утра нет горячей воды, когда починят?',
+        type: 'complaint',
         status: 'pending',
         date: now.subtract(Duration(days: 2)),
       ));

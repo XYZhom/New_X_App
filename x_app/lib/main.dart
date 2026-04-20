@@ -8,7 +8,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Инициализация для настольных платформ
+  
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
   await initializeDateFormatting('ru_RU', null);

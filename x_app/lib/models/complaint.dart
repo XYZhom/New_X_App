@@ -3,6 +3,7 @@ class Complaint {
   int userId;
   String title;
   String description;
+  String type;
   String status; // 'pending', 'in_progress', 'resolved'
   DateTime date;
 
@@ -11,6 +12,7 @@ class Complaint {
     required this.userId,
     required this.title,
     required this.description,
+    required this.type,
     required this.status,
     required this.date,
   });
@@ -21,6 +23,7 @@ class Complaint {
       'user_id': userId,
       'title': title,
       'description': description,
+      'type': type,
       'status': status,
       'date': date.toIso8601String(),
     };
@@ -32,6 +35,7 @@ class Complaint {
       userId: map['user_id'],
       title: map['title'],
       description: map['description'],
+      type: map['type'] ?? 'complaint',
       status: map['status'],
       date: DateTime.parse(map['date']),
     );

@@ -36,10 +36,16 @@ class ComplaintsScreen extends StatelessWidget {
             itemBuilder: (ctx, i) {
               final complaint = complaints[i];
               return Card(
-                margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: ExpansionTile(
+                  leading: Icon(
+                    complaint.type == 'complaint' ? Icons.report_problem : Icons.description,
+                    color: complaint.type == 'complaint' ? Colors.red : Colors.blue,
+                  ),
                   title: Text(complaint.title),
-                  subtitle: Text('${DateFormat.yMMMd('ru').format(complaint.date)} • ${_statusText(complaint.status)}'),
+                  subtitle: Text(
+                    '${DateFormat.yMMMd('ru').format(complaint.date)} • ${_typeText(complaint.type)} • ${_statusText(complaint.status)}',
+                  ),
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(16.0),
@@ -55,16 +61,20 @@ class ComplaintsScreen extends StatelessWidget {
     );
   }
 
-  String _statusText(String status) {
-    switch (status) {
-      case 'pending':
-        return 'На рассмотрении';
-      case 'in_progress':
-        return 'В работе';
-      case 'resolved':
-        return 'Решено';
-      default:
-        return status;
-    }
+  String _typeText(String type) {
+  return type == 'complaint' ? 'Жалоба' : 'Заявление';
+}
+
+String _statusText(String status) {
+  switch (status) {
+    case 'pending':
+      return 'На рассмотрении';
+    case 'in_progress':
+      return 'В работе';
+    case 'resolved':
+      return 'Решено';
+    default:
+      return status;
   }
+}
 }

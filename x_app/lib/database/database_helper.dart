@@ -32,7 +32,7 @@ class DatabaseHelper {
     print('Путь к базе данных: $path');
     return await openDatabase(
       path,
-      version: 2, // Увеличено с 1 до 2
+      version: 3, 
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -75,6 +75,7 @@ class DatabaseHelper {
         user_id INTEGER,
         title TEXT,
         description TEXT,
+        type TEXT,
         status TEXT,
         date TEXT,
         FOREIGN KEY (user_id) REFERENCES users (id)
@@ -106,6 +107,9 @@ class DatabaseHelper {
           FOREIGN KEY (user_id) REFERENCES users (id)
         )
       ''');
+    }
+    if (oldVersion < 3) {
+    await db.execute('ALTER TABLE complaints ADD COLUMN type TEXT');
     }
   }
 
